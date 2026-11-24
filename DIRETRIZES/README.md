@@ -75,18 +75,24 @@ Os módulos seguintes deverão se integrar aos cadastros e serviços já existen
 
 ## 4. Ambientes do sistema
 
-O desenvolvimento será organizado em três ambientes:
+O sistema terá dois ambientes independentes, cada um com seu próprio projeto Firebase e seus próprios dados:
 
-| Ambiente | Finalidade |
-|---|---|
-| DESENVOLVIMENTO | Construção e correção do sistema |
-| TESTES | Validação de funcionalidades e simulações de falhas |
-| OFICIAL | Operação real das organizações |
+| Ambiente | Endereço | Projeto Firebase | Finalidade |
+|---|---|---|---|
+| Desenvolvimento (DEV) | https://dev-vetinos.web.app | `dev-vetinos` | Desenvolvimento, testes e validações |
+| Sistema oficial (PRD) | https://appvetinos.web.app | `app-vetinos` | Operação real das organizações |
 
-Cada ambiente utilizará seu próprio projeto Firebase e seus próprios dados.
+Não haverá um terceiro ambiente HML/TESTES. Os testes funcionais, de integração e de segurança serão realizados no DEV, utilizando dados fictícios ou preparados especificamente para testes. O PRD será preservado para operação real.
 
-O código-fonte será mantido em um único projeto no VS Code e em um único repositório GitHub, com configurações específicas para cada ambiente.
+O site institucional é independente do sistema:
 
+| Finalidade | Endereço desejado | Projeto Firebase desejado |
+|---|---|---|
+| Site institucional | https://vetinos.web.app | `web-vetinos` |
+
+**Pendência de infraestrutura institucional:** a consulta atual do Firebase mostrou o Hosting site `vetinos` associado ao projeto `app-vetinos`, enquanto o projeto `web-vetinos` possui o Hosting site `web-vetinos.web.app`. A associação efetiva do endereço institucional desejado ao projeto `web-vetinos` deverá ser resolvida antes de qualquer publicação. Não presumir que essa associação já foi corrigida.
+
+O código-fonte do sistema será mantido em um único projeto local, com configurações específicas para DEV e PRD.
 ## 5. Segurança e integridade dos dados
 
 O sistema deverá:
@@ -123,7 +129,7 @@ O planejamento prevê níveis de atenção em 50%, 70%, 90% e 100%, com medidas 
 
 Operações essenciais deverão receber prioridade, sem comprometer a integridade dos dados.
 
-Os testes de indisponibilidade serão realizados no ambiente TESTES.
+Os testes controlados de indisponibilidade serão realizados exclusivamente no ambiente DEV, com dados fictícios. Não realizar testes destrutivos no PRD.
 
 ## 7. Apresentação comercial
 
@@ -171,8 +177,7 @@ Repositórios em : https://github.com/ybyxadm
 site institucional git: https://ybyxadm.github.io/web.vetinos/
 site sistema git: https://ybyxadm.github.io/web.vetinos/
 
-redirecionamentos
-Site institucional firebase: https://web-vetinos.web.app
-      https://web-vetinos.firebaseapp.com
-site sistema firebase: https://app-vetinos.web.app
-      https://app-vetinos.firebaseapp.com
+Endereços definidos:
+- Sistema DEV: https://dev-vetinos.web.app — Firebase `dev-vetinos`.
+- Sistema oficial PRD: https://appvetinos.web.app — Firebase `app-vetinos`.
+- Site institucional: https://vetinos.web.app — projeto Firebase desejado `web-vetinos` (vinculação pendente de conferência).
