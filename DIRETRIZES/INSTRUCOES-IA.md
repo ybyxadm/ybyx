@@ -17,15 +17,14 @@ Princípios fundamentais:
 
 ## 2. REPOSITÓRIO OFICIAL
 
-Repositórios em : https://github.com/ybyxadm
-site institucional git: https://ybyxadm.github.io/web.vetinos/
-site sistema git: https://ybyxadm.github.io/web.vetinos/
+Repositório oficial: https://github.com/ybyxadm/YBYX
 
-redirecionamentos
-Site institucional firebase: https://web-vetinos.web.app
-      https://web-vetinos.firebaseapp.com
-site sistema firebase: https://app-vetinos.web.app
-      https://app-vetinos.firebaseapp.com
+Endereços e projetos Firebase definidos:
+- DEV: https://dev-vetinos.web.app — projeto `dev-vetinos`.
+- Sistema oficial PRD: https://appvetinos.web.app — projeto `app-vetinos`.
+- Site institucional: https://vetinos.web.app — projeto desejado `web-vetinos`.
+
+**Pendência institucional:** a consulta atual mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` precisa ser verificada e resolvida antes de qualquer publicação.
 
 O usuário trabalha com:
 
@@ -176,25 +175,24 @@ Uma funcionalidade somente estará integrada quando o fluxo entre os módulos fo
 
 ## 8. AMBIENTES
 
-O projeto utilizará três ambientes:
+O sistema utilizará dois ambientes:
 
-| Nome | Identificação técnica | Função |
-|---|---|---|
-| DESENVOLVIMENTO | DEV | Programação |
-| TESTES | HML | Validação |
-| OFICIAL | PRD | Operação real |
+| Nome | Identificação técnica | Endereço | Projeto Firebase | Função |
+|---|---|---|---|---|
+| DESENVOLVIMENTO | DEV | https://dev-vetinos.web.app | `dev-vetinos` | Programação, testes e validações |
+| OFICIAL | PRD | https://appvetinos.web.app | `app-vetinos` | Operação real |
 
-Cada ambiente deverá possuir projeto Firebase independente.
+Não haverá ambiente HML separado. Todos os testes e validações do sistema serão realizados no DEV, utilizando dados fictícios ou preparados especificamente para testes. O PRD será reservado à operação real.
 
-O código-fonte permanecerá em um único projeto local e um único repositório GitHub.
+O site institucional é independente: o endereço desejado é https://vetinos.web.app e o projeto Firebase de destino é `web-vetinos`. A consulta atual mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`; portanto, a associação institucional deverá ser verificada e resolvida antes de qualquer publicação.
+
+O código-fonte permanecerá em um único projeto local e um único repositório de código.
 
 As configurações deverão selecionar o ambiente correto por meio dos mecanismos adotados pelo projeto, como variáveis de ambiente do Vite.
 
-Nunca misturar dados ou credenciais entre ambientes.
+Nunca misturar dados ou configurações Firebase entre DEV e PRD.
 
-Nunca realizar testes destrutivos no ambiente OFICIAL.
-
-O ambiente TESTES deverá utilizar dados fictícios ou dados adequadamente autorizados e protegidos.
+Nunca realizar testes destrutivos no ambiente OFICIAL (PRD) (PRD).
 
 ## 9. SEGURANÇA E FIREBASE
 
@@ -297,7 +295,7 @@ Não presumir que os percentuais configurados no MASTER alteram cotas ou limites
 
 ## 13. TESTES DE INDISPONIBILIDADE
 
-Os testes deverão ser realizados no ambiente TESTES.
+Os testes deverão ser realizados exclusivamente no ambiente DEV, utilizando dados fictícios e procedimentos controlados. Nunca simular indisponibilidade de forma destrutiva no ambiente OFICIAL (PRD) (PRD).
 
 Planejar e executar separadamente:
 
@@ -379,7 +377,7 @@ Diferenciar:
 - Planejado.
 - Testado.
 - Validado.
-- Disponível no ambiente OFICIAL.
+- Disponível no ambiente OFICIAL (PRD).
 
 ## 17. PREVENÇÃO DE TELA BRANCA
 
