@@ -3,17 +3,17 @@
 
 Documento oficial de planejamento, prioridades, arquitetura e evolução do Vetinos.
 
-**Repositório:** 
+**Repositório:** https://github.com/ybyxadm/YBYX
 
-Repositórios em : https://github.com/ybyxadm
-site institucional git: https://ybyxadm.github.io/web.vetinos/
-site sistema git: https://ybyxadm.github.io/web.vetinos/
+**Endereços e projetos Firebase definidos:**
 
-redirecionamentos
-Site institucional firebase: https://web-vetinos.web.app
-      https://web-vetinos.firebaseapp.com
-site sistema firebase: https://app-vetinos.web.app
-      https://app-vetinos.firebaseapp.com
+| Ambiente/finalidade | Endereço | Projeto Firebase |
+|---|---|---|
+| Desenvolvimento (DEV) | https://dev-vetinos.web.app | `dev-vetinos` |
+| Sistema oficial (PRD) | https://appvetinos.web.app | `app-vetinos` |
+| Site institucional | https://vetinos.web.app | `web-vetinos` (destino desejado) |
+
+**Pendência institucional:** a listagem consultada mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` ainda precisa ser verificada e resolvida. Não publicar nem alterar sites até essa conferência.
 
 > Este documento descreve o planejamento do sistema. Uma funcionalidade somente poderá ser considerada implementada ou validada após verificação do código e execução dos testes correspondentes.
 
@@ -44,17 +44,26 @@ Princípios:
 
 # 2. AMBIENTES DO SISTEMA
 
-Serão utilizados três ambientes independentes.
+O sistema utilizará dois ambientes independentes, cada um com seu próprio projeto Firebase e seus próprios dados.
 
-| Nome | Identificação técnica | Utilização |
+| Nome | Identificação técnica | Endereço | Projeto Firebase | Utilização |
+|---|---|---|---|---|
+| DESENVOLVIMENTO | DEV | https://dev-vetinos.web.app | `dev-vetinos` | Desenvolvimento, testes e validações |
+| OFICIAL | PRD | https://appvetinos.web.app | `app-vetinos` | Operação real das organizações |
+
+Não haverá um terceiro ambiente HML/TESTES. Todos os testes funcionais, de integração, permissões, segurança e simulações controladas serão realizados no DEV, utilizando dados fictícios ou preparados especificamente para testes. O PRD será reservado à operação real.
+
+O site institucional é independente dos ambientes do sistema:
+
+| Finalidade | Endereço desejado | Projeto Firebase desejado |
 |---|---|---|
-| DESENVOLVIMENTO | DEV | Construção e correção |
-| TESTES | HML | Validação e simulações |
-| OFICIAL | PRD | Operação real |
+| Site institucional | https://vetinos.web.app | `web-vetinos` |
 
-## 2.1 DESENVOLVIMENTO
+**Pendência de infraestrutura institucional:** a listagem consultada mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` deverá ser verificada e resolvida antes de qualquer publicação. Não presumir que a vinculação já esteja correta.
 
-Ambiente utilizado durante a programação.
+## 2.1 DESENVOLVIMENTO (DEV)
+
+Ambiente utilizado durante a programação e também para testes e validações antes da liberação oficial.
 
 Objetivos:
 
@@ -62,27 +71,14 @@ Objetivos:
 - Corrigir erros.
 - Testar componentes.
 - Realizar alterações estruturais.
-- Validar integrações iniciais.
-
-## 2.2 TESTES
-
-Ambiente destinado à validação antes da liberação oficial.
-
-Objetivos:
-
+- Validar integrações.
 - Testar fluxos completos.
-- Simular falhas de comunicação.
-- Testar indisponibilidade do banco.
-- Verificar mensagens de erro.
-- Validar permissões.
-- Testar isolamento entre organizações.
-- Verificar comportamento dos módulos integrados.
+- Simular falhas de comunicação e indisponibilidade de forma controlada.
+- Validar permissões e isolamento entre organizações.
 
-Deverá utilizar dados fictícios ou devidamente preparados para testes.
+Deverá utilizar dados fictícios ou devidamente preparados para testes. Não utilizar dados clínicos reais sem autorização, controles de segurança e política adequada.
 
-Não utilizar dados clínicos reais sem autorização, controles de segurança e política adequada.
-
-## 2.3 OFICIAL
+## 2.2 OFICIAL (PRD)
 
 Ambiente destinado à utilização real pelas organizações contratantes.
 
@@ -91,34 +87,28 @@ Regras:
 - Não realizar testes destrutivos.
 - Não provocar esgotamento de cotas.
 - Não desativar serviços para simular falhas.
-- Não publicar alterações sem validação e autorização.
+- Não publicar alterações sem validação no DEV e autorização explícita.
 - Manter monitoramento, backup e segurança.
+- Preservar os dados reais das organizações.
 
-## 2.4 Estrutura técnica
+## 2.3 ESTRUTURA TÉCNICA
 
 O projeto deverá manter:
 
-- Um único código-fonte.
+- Um único código-fonte do sistema.
 - Um único projeto local no VS Code.
-- Um único repositório GitHub.
-- Projetos Firebase independentes para cada ambiente.
-- Configurações e variáveis de ambiente específicas.
-
-Sugestão de identificação visual dos projetos Firebase:
-
-- Vetinos - DESENVOLVIMENTO
-- Vetinos - TESTES
-- Vetinos - OFICIAL
+- Um único repositório de código.
+- Dois projetos Firebase independentes para o sistema: DEV e PRD.
+- Configurações específicas para cada ambiente.
+- O projeto Firebase institucional separado dos ambientes do sistema.
 
 A implementação deverá verificar a configuração atual antes de criar, migrar ou renomear projetos.
 
-Arquivos de ambiente, quando adotados, deverão utilizar a convenção adequada ao Vite, por exemplo:
+Para o Vite, poderão ser utilizados arquivos de ambiente próprios, como `.env.development` e `.env.production`, desde que a seleção seja validada no código e no processo de build.
 
-- `.env.development`
-- `.env.staging`
-- `.env.production`
+A configuração do Firebase institucional deverá permanecer separada da configuração do sistema.
 
-Credenciais e configurações privadas não deverão ser publicadas no repositório.
+Configurações do SDK Firebase presentes no frontend não substituem regras de segurança. Nunca publicar credenciais administrativas, senhas ou tokens privados.
 
 # 3. ARQUITETURA MULTIEMPRESA E MULTIUNIDADE
 
@@ -536,7 +526,7 @@ Estados possíveis:
 - Em desenvolvimento.
 - Disponível para testes.
 - Validado.
-- Disponível no ambiente OFICIAL.
+- Disponível no ambiente OFICIAL (PRD) (PRD).
 
 A liberação de um módulo deverá considerar:
 
@@ -545,8 +535,8 @@ A liberação de um módulo deverá considerar:
 3. Permissões e segurança.
 4. Testes de fluxo completo.
 5. Tratamento de erros.
-6. Validação no ambiente TESTES.
-7. Autorização para liberação no ambiente OFICIAL.
+6. Validação no ambiente DEV.
+7. Autorização para liberação no ambiente OFICIAL (PRD) (PRD).
 
 A primeira validação prática poderá ser feita com uma organização parceira, utilizando apenas os módulos liberados e autorizados.
 
@@ -648,7 +638,7 @@ Evitar incluir informações clínicas desnecessárias nos alertas.
 
 # 9. TESTES DE INDISPONIBILIDADE
 
-Os testes serão executados exclusivamente no ambiente TESTES.
+Os testes serão executados exclusivamente no ambiente DEV, utilizando dados fictícios e procedimentos controlados. É proibido realizar simulações destrutivas no ambiente OFICIAL (PRD) (PRD).
 
 ## 9.1 Teste de indisponibilidade
 
