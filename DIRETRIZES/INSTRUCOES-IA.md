@@ -15,26 +15,26 @@ Princípios fundamentais:
 2. INTEGRAR.
 3. PROTEGER.
 
-## 2. REPOSITÓRIO OFICIAL
+## 2. FONTE OFICIAL, REPOSITÓRIO E AMBIENTES
 
-Repositório oficial: https://github.com/ybyxadm/YBYX
+Repositório oficial de espelhamento do código Vetinos: https://github.com/ybyxadm/YBYX
 
-Endereços e projetos Firebase definidos:
-- DEV: https://dev-vetinos.web.app — projeto `dev-vetinos`.
-- Sistema oficial PRD: https://appvetinos.web.app — projeto `app-vetinos`.
-- Site institucional: https://vetinos.web.app — projeto desejado `web-vetinos`.
+**Fonte oficial de trabalho:** a cópia local do projeto no computador do usuário. O GitHub é o espelho remoto dessa cópia e não deverá sobrescrever automaticamente os arquivos locais.
 
-**Pendência institucional:** a consulta atual mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` precisa ser verificada e resolvida antes de qualquer publicação.
+O fluxo padrão é PC → GitHub. Divergências remotas deverão ser analisadas; não executar pull, reset, checkout destrutivo, rebase ou substituição da cópia local sem autorização específica.
 
-O usuário trabalha com:
+O repositório poderá ser público ou privado conforme decisão do proprietário. A privacidade do repositório não autoriza publicar segredos: senhas, tokens, chaves privadas, credenciais administrativas, arquivos .env secretos e dados pessoais/clínicos devem permanecer fora do espelho.
 
-- Visual Studio Code.
-- Windows.
-- React e Vite, conforme a implementação documentada.
-- Firebase, conforme a implementação atual.
-- GitHub.
+O espelhamento poderá incluir a estrutura completa de pastas e arquivos do projeto, com exclusões técnicas documentadas para dependências instaladas, caches, builds descartáveis, dados locais e segredos. Antes de qualquer sincronização com exclusão ou substituição remota, apresentar resumo do que será adicionado, alterado e removido e solicitar confirmação.
 
-Sempre verificar o estado atual antes de tomar decisões técnicas.
+O Firebase será publicado diretamente do computador local. GitHub, GitHub Pages e GitHub Actions não serão o mecanismo de deploy do sistema ou do site institucional.
+
+Arquitetura de ambientes do Vetinos:
+- DEV: projeto Firebase `dev-vetinos`, endereço https://dev-vetinos.web.app.
+- PRD: projeto Firebase `app-vetinos`, endereço https://appvetinos.web.app.
+- O site institucional e o sistema oficial serão Hosting sites distintos dentro do mesmo projeto Firebase de produção, conforme decisão arquitetural aprovada.
+- IDs de Hosting, targets, diretórios de publicação e associação de domínios deverão ser confirmados nos arquivos locais e no Firebase antes de publicar. Não presumir nem inventar identificadores.
+- DEV e PRD mantêm projetos Firebase e dados independentes. O site institucional pode compartilhar o projeto Firebase de produção, mas seus arquivos e destino de Hosting permanecem separados do sistema.
 
 ## 3. REGRA OBRIGATÓRIA DE LEITURA DA DOCUMENTAÇÃO
 
@@ -400,37 +400,35 @@ Não remover funcionalidades para apenas fazer a tela carregar.
 
 Uma correção só será considerada concluída quando a aplicação inicializar corretamente e os recursos relacionados forem verificados.
 
-## 18. COMANDOS DO PROJETO
+## 18. COMANDO GLOBAL POWERSHELL — PB
 
-Comandos documentados:
+O comando `pb` será uma ferramenta global do PowerShell, carregada pelo perfil do usuário e reutilizável em todos os projetos. Não deverá conter IDs Firebase ou regras específicas fixadas para um único projeto.
 
-- `dv`: iniciar ambiente local.
-- `pb`: executar processo de build e publicação.
+Cada projeto terá um arquivo de configuração local próprio, contendo somente dados confirmados: identificador do projeto, repositório, ambientes, Firebase project IDs, Hosting sites/targets, diretórios de publicação, comandos de build e destinos habilitados.
 
-Sempre verificar a implementação atual antes de executar qualquer comando.
+Comandos padronizados:
+- `pb dev`: executar build e publicar os destinos DEV explicitamente configurados.
+- `pb app`: executar build e publicar os destinos oficiais/PRD explicitamente configurados. Pode publicar sistema e institucional juntos quando ambos estiverem configurados.
+- `pb site`: publicar somente o site institucional, quando esse destino estiver configurado.
+- `pb git`: preparar e executar a sincronização PC → GitHub, após apresentar as diferenças e obter confirmação.
+- `pb status`: mostrar projeto reconhecido, ambiente, configuração de publicação e situação Git.
+- `pb help`: apresentar a ajuda.
 
-**Atenção:** `pb` poderá executar operações de Git e publicação. Nunca executá-lo sem autorização explícita.
+Regras obrigatórias:
+1. Detectar a configuração do projeto pela pasta atual ou por um diretório pai.
+2. Recusar comandos de publicação quando não houver configuração válida.
+3. Nunca deduzir IDs, destinos ou projetos Firebase pelo nome da pasta.
+4. Executar o build antes do deploy e interromper em caso de falha.
+5. Exibir o projeto Firebase e todos os Hosting sites que serão publicados antes de executar.
+6. Exigir confirmação explícita para PRD e operações destrutivas.
+7. Não executar deploy, commit ou push sem autorização explícita do usuário.
+8. Não apagar nem sobrescrever arquivos locais.
+9. Não executar sincronização remota destrutiva sem prévia de arquivos adicionados, alterados e removidos e confirmação.
+10. Preservar o histórico Git; não usar force push indiscriminadamente.
 
-## 19. GITHUB E PUBLICAÇÃO
+A ferramenta global deverá ser genérica. A configuração de cada projeto deverá permanecer independente, permitindo adicionar novos projetos sem reescrever o comando global.
 
-Nunca realizar sem autorização explícita:
-
-- Commit.
-- Push.
-- Deploy.
-- Publicação.
-- Alteração direta no repositório remoto.
-- Exclusão de arquivos ou dados remotos.
-
-Antes de qualquer publicação:
-
-- Conferir arquivos alterados.
-- Conferir build.
-- Conferir testes.
-- Informar o que será publicado.
-- Aguardar autorização.
-
-Preservar histórico e alterações anteriores.
+O usuário trabalha manualmente no VS Code e deverá receber arquivos completos, com caminho exato, para criação ou substituição. Nunca afirmar que uma operação foi concluída sem executar e verificar seu resultado.
 
 ## 20. DOCUMENTAÇÃO
 
@@ -466,19 +464,19 @@ Quando houver várias soluções, recomendar a mais adequada e explicar brevemen
 
 Toda tarefa deverá seguir esta sequência:
 
-1. Ler README.md.
-2. Ler PLANO-DE-DESENVOLVIMENTO.md.
-3. Ler INSTRUCOES-IA.md.
-4. Consultar o GitHub.
-5. Analisar os arquivos atuais.
-6. Identificar dependências.
-7. Avaliar riscos.
-8. Planejar a alteração.
-9. Implementar.
-10. Entregar todos os arquivos completos.
-11. Executar ou orientar testes.
-12. Informar resultados e pendências.
-13. Aguardar autorização antes de publicar.
+1. Ler integralmente README.md.
+2. Ler integralmente PLANO-DE-DESENVOLVIMENTO.md.
+3. Ler integralmente INSTRUCOES-IA.md.
+4. Identificar a cópia local do projeto como fonte oficial e consultar o estado remoto apenas para comparação/espelhamento.
+5. Analisar a estrutura local atual e os arquivos envolvidos.
+6. Identificar imports, exports, dependências, serviços, integrações e configurações.
+7. Comparar documentação e código, classificando itens como implementados, parciais, planejados ou pendentes.
+8. Avaliar riscos e preservar alterações locais.
+9. Planejar a alteração.
+10. Implementar somente após a análise.
+11. Entregar todos os arquivos completos.
+12. Executar ou orientar testes e registrar resultados reais.
+13. Aguardar autorização antes de commit, push, sincronização remota ou publicação Firebase.
 
 ## 23. PRINCÍPIO FINAL
 
