@@ -5,15 +5,15 @@ Documento oficial de planejamento, prioridades, arquitetura e evolução do Veti
 
 **Repositório:** https://github.com/ybyxadm/YBYX
 
-**Endereços e projetos Firebase definidos:**
+**Arquitetura aprovada de ambientes e publicação:**
 
 | Ambiente/finalidade | Endereço | Projeto Firebase |
 |---|---|---|
-| Desenvolvimento (DEV) | https://dev-vetinos.web.app | `dev-vetinos` |
-| Sistema oficial (PRD) | https://appvetinos.web.app | `app-vetinos` |
-| Site institucional | https://vetinos.web.app | `web-vetinos` (destino desejado) |
+| Sistema DEV | https://dev-vetinos.web.app | `dev-vetinos` |
+| Sistema oficial PRD | https://appvetinos.web.app | `app-vetinos` |
+| Site institucional | https://vetinos.web.app | Mesmo projeto Firebase de produção, em Hosting site distinto |
 
-**Pendência institucional:** a listagem consultada mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` ainda precisa ser verificada e resolvida. Não publicar nem alterar sites até essa conferência.
+O sistema oficial e o site institucional serão aplicações/Hosting sites separados dentro do mesmo projeto Firebase de produção. DEV permanece em projeto Firebase independente, com dados separados. Os IDs reais dos Hosting sites, targets, diretórios de publicação e domínios deverão ser conferidos nas configurações locais e no Firebase antes de qualquer deploy. Não presumir identificadores nem publicar enquanto houver divergência de associação.
 
 > Este documento descreve o planejamento do sistema. Uma funcionalidade somente poderá ser considerada implementada ou validada após verificação do código e execução dos testes correspondentes.
 
@@ -42,28 +42,28 @@ Princípios:
 - Garantir integridade e segurança dos dados.
 - Preparar a arquitetura para futuras expansões.
 
-# 2. AMBIENTES DO SISTEMA
+# 2. AMBIENTES E ARQUITETURA DE PUBLICAÇÃO
 
-O sistema utilizará dois ambientes independentes, cada um com seu próprio projeto Firebase e seus próprios dados.
+O Vetinos utilizará dois ambientes independentes para o sistema, cada um com seu próprio projeto Firebase e seus próprios dados.
 
 | Nome | Identificação técnica | Endereço | Projeto Firebase | Utilização |
 |---|---|---|---|---|
 | DESENVOLVIMENTO | DEV | https://dev-vetinos.web.app | `dev-vetinos` | Desenvolvimento, testes e validações |
 | OFICIAL | PRD | https://appvetinos.web.app | `app-vetinos` | Operação real das organizações |
 
-Não haverá um terceiro ambiente HML/TESTES. Todos os testes funcionais, de integração, permissões, segurança e simulações controladas serão realizados no DEV, utilizando dados fictícios ou preparados especificamente para testes. O PRD será reservado à operação real.
+Não haverá um terceiro ambiente HML/TESTES. Todos os testes funcionais, de integração, permissões, segurança e simulações controladas serão realizados no DEV, utilizando dados fictícios ou preparados para testes. O PRD será reservado à operação real.
 
-O site institucional é independente dos ambientes do sistema:
+## 2.1 SITE INSTITUCIONAL E SISTEMA OFICIAL
 
-| Finalidade | Endereço desejado | Projeto Firebase desejado |
-|---|---|---|
-| Site institucional | https://vetinos.web.app | `web-vetinos` |
+O site institucional e o sistema oficial são aplicações distintas e terão Hosting sites distintos, porém utilizarão o mesmo projeto Firebase de produção. Essa é a arquitetura aprovada para o Vetinos.
 
-**Pendência de infraestrutura institucional:** a listagem consultada mostrou o Hosting site `vetinos` no projeto `app-vetinos` e o site `web-vetinos` no projeto `web-vetinos`. A associação do endereço institucional desejado ao projeto `web-vetinos` deverá ser verificada e resolvida antes de qualquer publicação. Não presumir que a vinculação já esteja correta.
+A separação será feita por Hosting site/target e diretório de publicação, sem misturar os arquivos do site institucional com os arquivos do sistema. O compartilhamento do projeto Firebase não significa compartilhar automaticamente autenticação, banco de dados, regras, configuração de build ou conteúdo publicado.
 
-## 2.1 DESENVOLVIMENTO (DEV)
+O endereço institucional desejado é https://vetinos.web.app. O endereço do sistema oficial é https://appvetinos.web.app. Os IDs reais dos Hosting sites, targets, diretórios e associações de domínio deverão ser confirmados na configuração local e no Firebase antes de qualquer publicação. Não presumir que uma associação já esteja correta.
 
-Ambiente utilizado durante a programação e também para testes e validações antes da liberação oficial.
+## 2.2 DESENVOLVIMENTO (DEV)
+
+Ambiente utilizado durante a programação e para testes e validações antes da liberação oficial.
 
 Objetivos:
 
@@ -78,7 +78,7 @@ Objetivos:
 
 Deverá utilizar dados fictícios ou devidamente preparados para testes. Não utilizar dados clínicos reais sem autorização, controles de segurança e política adequada.
 
-## 2.2 OFICIAL (PRD)
+## 2.3 OFICIAL (PRD)
 
 Ambiente destinado à utilização real pelas organizações contratantes.
 
@@ -91,24 +91,22 @@ Regras:
 - Manter monitoramento, backup e segurança.
 - Preservar os dados reais das organizações.
 
-## 2.3 ESTRUTURA TÉCNICA
+## 2.4 ESTRUTURA TÉCNICA
 
 O projeto deverá manter:
 
 - Um único código-fonte do sistema.
-- Um único projeto local no VS Code.
-- Um único repositório de código.
+- Uma cópia local principal no PC.
+- Um repositório GitHub como espelho remoto do código local.
 - Dois projetos Firebase independentes para o sistema: DEV e PRD.
-- Configurações específicas para cada ambiente.
-- O projeto Firebase institucional separado dos ambientes do sistema.
+- O site institucional e o sistema oficial em Hosting sites distintos dentro do projeto Firebase PRD.
+- Configurações explícitas para cada ambiente e destino de publicação.
 
 A implementação deverá verificar a configuração atual antes de criar, migrar ou renomear projetos.
 
 Para o Vite, poderão ser utilizados arquivos de ambiente próprios, como `.env.development` e `.env.production`, desde que a seleção seja validada no código e no processo de build.
 
-A configuração do Firebase institucional deverá permanecer separada da configuração do sistema.
-
-Configurações do SDK Firebase presentes no frontend não substituem regras de segurança. Nunca publicar credenciais administrativas, senhas ou tokens privados.
+As configurações de publicação do site institucional e do sistema deverão indicar diretórios e Hosting targets distintos. Configurações do SDK Firebase presentes no frontend não substituem regras de segurança. Nunca publicar credenciais administrativas, senhas ou tokens privados.
 
 # 3. ARQUITETURA MULTIEMPRESA E MULTIUNIDADE
 
@@ -789,3 +787,46 @@ Cada módulo deverá aproveitar os cadastros, serviços, permissões e estrutura
 Não desenvolver funcionalidades isoladas que provoquem duplicidade de dados ou dificultem a evolução futura.
 
 **EVOLUIR, INTEGRAR E PROTEGER.**
+
+
+# 18. GOVERNANÇA DO CÓDIGO, GITHUB E COMANDO GLOBAL PB
+
+## 18.1 Fonte oficial e espelhamento
+
+A cópia local no computador do usuário é a fonte oficial de trabalho. O GitHub é o espelho remoto do projeto, com fluxo padrão PC → GitHub.
+
+- Não baixar alterações remotas automaticamente para substituir arquivos locais.
+- O espelho poderá conter a estrutura de pastas e arquivos do projeto, respeitando exclusões técnicas documentadas para dependências instaladas, caches, builds descartáveis, arquivos temporários, credenciais, tokens, senhas, chaves privadas e dados pessoais ou clínicos.
+- O repositório poderá ser público ou privado conforme decisão do proprietário. A privacidade não substitui a proteção de segredos.
+- Antes de qualquer sincronização que substitua ou remova conteúdo remoto, apresentar a prévia de arquivos adicionados, modificados e removidos e solicitar confirmação explícita.
+- Preservar histórico Git. Não executar force push indiscriminadamente.
+- Não realizar commit, push, pull destrutivo, reset, rebase, exclusões remotas ou deploy sem autorização explícita.
+
+## 18.2 Publicação
+
+O Firebase será publicado diretamente a partir do PC. GitHub Pages e GitHub Actions não serão usados como mecanismo de publicação do Vetinos.
+
+O comando de publicação deverá executar build, interromper em caso de falha, identificar o projeto Firebase e listar todos os Hosting sites/targets que serão publicados. Publicações PRD exigem confirmação explícita.
+
+## 18.3 Comando global PowerShell
+
+O comando `pb` será uma ferramenta global do PowerShell, reutilizável em todos os projetos. A implementação global não deverá fixar IDs Firebase, repositórios ou caminhos de um projeto específico.
+
+Cada projeto terá configuração local própria, com identificadores confirmados, repositório, ambientes, Firebase project IDs, Hosting sites/targets, diretórios de publicação e comandos de build.
+
+Comandos padronizados:
+
+- `pb dev`: build e publicação dos destinos DEV configurados.
+- `pb app`: build e publicação dos destinos oficiais/PRD configurados; poderá publicar sistema e institucional juntos.
+- `pb site`: publicação exclusiva do site institucional, quando configurado.
+- `pb git`: sincronização PC → GitHub, com prévia e confirmação.
+- `pb status`: contexto do projeto, ambiente, configuração e situação Git.
+- `pb help`: instruções de uso.
+
+A ferramenta deverá detectar a configuração pela pasta atual ou por um diretório pai e recusar execução quando o projeto não for reconhecido. Não deverá deduzir destinos pelo nome da pasta nem inventar identificadores.
+
+Uma operação que possa excluir ou substituir conteúdo remoto deverá apresentar o plano de alterações e exigir confirmação. O comando não poderá apagar ou sobrescrever arquivos locais. A configuração global será compartilhada; as configurações de cada projeto serão independentes.
+
+## 18.4 Estado de implementação
+
+A arquitetura e os comandos acima estão aprovados como diretriz. A implementação do comando global, dos arquivos de configuração por projeto e a validação dos destinos Firebase permanecem pendentes até análise das pastas locais e confirmação dos IDs reais.
