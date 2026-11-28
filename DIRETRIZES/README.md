@@ -170,29 +170,9 @@ O andamento, as pendências e os critérios de conclusão deverão ser acompanha
 
 **Vetinos — Sua clínica evolui. Sua gestão acompanha.**
 
-Repositórios em : https://github.com/ybyxadm
-site institucional git: https://ybyxadm.github.io/web.vetinos/
-site sistema git: https://ybyxadm.github.io/web.vetinos/
+Repositório de espelhamento: https://github.com/ybyxadm/YBYX
 
 Endereços definidos:
 - Sistema DEV: https://dev-vetinos.web.app — Firebase `dev-vetinos`.
 - Sistema oficial PRD: https://appvetinos.web.app — Firebase `app-vetinos`.
-- Site institucional: https://vetinos.web.app — projeto Firebase desejado `web-vetinos` (vinculação pendente de conferência).
-
-
-## 11. Governança do código, GitHub e comando global
-
-O computador local do usuário é a fonte oficial de trabalho. O GitHub funciona como espelho remoto do conteúdo aprovado e existente no PC, não como fonte automática para sobrescrever o ambiente local.
-
-- O fluxo normal de sincronização é PC → GitHub.
-- Alterações remotas não serão baixadas automaticamente para substituir arquivos locais.
-- O espelhamento poderá incluir arquivos e pastas do projeto, respeitando regras explícitas de exclusão para dependências, caches, artefatos temporários, credenciais, tokens, senhas, chaves privadas e demais segredos.
-- Repositórios poderão ser públicos ou privados conforme decisão do proprietário. Tornar um repositório privado não substitui a obrigação de excluir segredos.
-- O Firebase será publicado diretamente a partir do PC. GitHub Pages e GitHub Actions não serão utilizados como mecanismo de publicação do Vetinos.
-- Antes de sincronizações que removam ou substituam conteúdo remoto, deverá haver prévia do destino, resumo das diferenças e confirmação explícita.
-- Não executar force push, limpeza remota, commit, push ou deploy sem autorização explícita.
-- A ferramenta global PowerShell `pb` será compartilhada entre projetos, mas cada projeto terá configuração própria para identificar repositório, ambientes Firebase, Hosting sites/targets e diretórios de build.
-- `pb dev` publica somente os destinos DEV configurados; `pb app` publica os destinos oficiais configurados; `pb site` publica somente o institucional quando configurado; `pb git` sincroniza o espelho local com o GitHub; `pb status` apresenta o contexto e estado; `pb help` exibe a ajuda.
-- Um comando poderá publicar mais de um Hosting site quando isso estiver explicitamente configurado. A seleção de destinos nunca será inferida apenas pelo nome da pasta.
-- O comando deverá detectar a configuração do projeto pela pasta atual ou por diretório pai, recusar execução fora de um projeto reconhecido e proteger o PRD com confirmação.
-- A configuração global define o comportamento do comando; a configuração local define os destinos específicos de cada projeto. Nenhum ID Firebase ou Hosting poderá ser inventado.
+- Site institucional: https://vetinos.web.app — Hosting site distinto dentro do projeto Firebase de produção. ID do Hosting e associação do domínio devem ser conferidos na configuração local e no Firebase antes da publicação.
